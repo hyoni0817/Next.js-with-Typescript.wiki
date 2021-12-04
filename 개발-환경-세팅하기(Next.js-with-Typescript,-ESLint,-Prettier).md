@@ -58,9 +58,11 @@ ESLint는 자바스크립트 문법 중 에러가 있는 곳에 표시를 달아
 # Prettier 설치하기
 Prettier는 개발자 혹은 팀에서 정한 규칙에 따라 정해진 스타일로 코드를 작성하도록 변환해주는 코드 포맷터입니다. 
 
-이 프로젝트에서도 동일한 스타일로 코드가 작성될 수 있게끔 Prettier를 설치할 것입니다. 
+이 프로젝트에서도 동일한 스타일로 코드가 작성될 수 있게끔 Prettier를 설치할 것입니다.    
+다만, eslint와 함께 사용하기 위한 설정 방법도 추가되어 있습니다.
 
 ## 설치 방법
+[Prettier 설치 방법 참고 영상](https://www.youtube.com/watch?v=sH93pQb9bWM)도 ESLint 설치 방법에서 참고한 영상과 같은 것으로, 3:57~5:22 부분을 참고했습니다. 
 1. `npm i -D prettier`로 prettier를 설치해주세요.   
    VSCode에 prettier를 확장 플러그인을 설치할 수도 있습니다.   
 2. `npm i -D eslint-config-prettier`로 `.eslintrc.js`에 추가할 Prettier 플러그인도 추가해줍니다.
@@ -90,3 +92,5 @@ Prettier는 개발자 혹은 팀에서 정한 규칙에 따라 정해진 스타�
 [안티 패턴](https://ui.toast.com/fe-guide/ko_ANTI-PATTERN)   
 [eslint내 settings에서 react 버전에 부여한 detect값의 동작 원리](https://github.com/yannickcr/eslint-plugin-react/pull/1978)
 [Prettier](https://www.daleseo.com/js-prettier/)
+[Prettier에서 사용되는 값에 대한 설명](https://hj-blog.github.io/frontend/Prettier/)
+[eslint-config-prettier](https://velog.io/@njh7799/Eslint-Prettier-%EC%84%A4%EC%A0%95-%EB%B0%A9%EB%B2%95)
