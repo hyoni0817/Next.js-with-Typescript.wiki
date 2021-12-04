@@ -84,7 +84,39 @@ Prettier는 개발자 혹은 팀에서 정한 규칙에 따라 정해진 스타�
    }
    ``` 
 
-
+# Next.js 실행하기
+1. 일단 먼저 root 경로에 pages 폴더를 생성하고 index.js 파일을 하나 만들어줍니다.
+   그리고 index.js 파일 내용에는 아래와 같은 코드가 작성되어집니다. 당장 빨간 밑줄이 뜨는 것은 eslint 에러이므로 코드 실행이 되는데는 지장이 없기에 일단 정상적으로 Next가 실행되는지 체크하기 위해서 무시를 해줍니다.
+   ```
+   import React from 'react';
+   
+   const Home = () => {
+     retrun (
+       <>
+         <div>Hello, Next.js</div>
+       </>
+     );
+   export default Home;
+   ```
+2. npm으로 next를 실행하기 위해 pakage.json의 scripts에 아래의 코드를 추가해줍니다.
+   ```
+   "scripts": {
+    ...
+    "dev": "next",
+    "build": "next build",
+    "start": "next start"
+   },
+   ```
+3. npm run dev로 next를 실행해줍니다. 
+   실행 과정에서 `tsconfig.json`파일이 없다는 것을 감지하여 `tsconfig.json`파일을 자동으로 생성해줍니다. 
+4. 성공적으로 컴파일이 완료되고 나면 http://localhost:3000 으로 접속해서 index.js에서 작성한 내용을 확인할 수 있습니다.
+5. 그리고 root 경로를 보면 next-env.d.ts 파일과 .next 폴더가 새로 생성된 것을 확인할 수 있는데 .next 폴더는 .gitignore에 추가해서 github에 올라가지 않도록 해줍니다.
+   ```
+   node_modules
+   .next
+   ```
+   next-env.d.ts 파일은 Next.js 타입을 Typescript 컴파일러가 선택하도록 합니다. 관련 설명은 [공식 문서](https://nextjs.org/docs/basic-features/typescript)를 참고해주세요.
+   
 # 참고
 [타입스크립트 수동 설치 방법](https://github.com/vercel/next.js/tree/canary/examples/with-typescript])   
 [ESLint 설명](https://tech.kakao.com/2019/12/05/make-better-use-of-eslint/)   
@@ -94,3 +126,4 @@ Prettier는 개발자 혹은 팀에서 정한 규칙에 따라 정해진 스타�
 [Prettier](https://www.daleseo.com/js-prettier/)
 [Prettier에서 사용되는 값에 대한 설명](https://hj-blog.github.io/frontend/Prettier/)
 [eslint-config-prettier](https://velog.io/@njh7799/Eslint-Prettier-%EC%84%A4%EC%A0%95-%EB%B0%A9%EB%B2%95)
+[next-env.d.ts에 대한 설명](https://stackoverflow.com/questions/61420392/how-do-i-use-the-next-env-d-ts-file-in-next-js)
