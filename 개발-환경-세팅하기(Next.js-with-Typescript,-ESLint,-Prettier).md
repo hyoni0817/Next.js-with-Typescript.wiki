@@ -86,16 +86,14 @@ Prettier는 개발자 혹은 팀에서 정한 규칙에 따라 정해진 스타�
 
 # Next.js 실행하기
 1. 일단 먼저 root 경로에 pages 폴더를 생성하고 index.js 파일을 하나 만들어줍니다.
-   그리고 index.js 파일 내용에는 아래와 같은 코드가 작성되어집니다. 당장 빨간 밑줄이 뜨는 것은 eslint 에러이므로 코드 실행이 되는데는 지장이 없기에 일단 정상적으로 Next가 실행되는지 체크하기 위해서 무시를 해줍니다.
+   그리고 index.js 파일 내용에는 아래와 같은 코드가 작성되어집니다. 당장 빨간 밑줄이 뜨는 것은 eslint 에러이므로 코드 실행이 되는데는 지장이 없기에 일단 정상적으로 Next가 실행되는지 체크하기 위해서 무시를 해줍니다. eslint 에러를 없애는 방법은 ESLint 에러 해결하기에서 다룹니다. 
    ```
-   import React from 'react';
-   
-   const Home = () => {
-     retrun (
-       <>
-         <div>Hello, Next.js</div>
-       </>
-     );
+   import React, { FC } from 'react';
+
+   const Home: FC = () => {
+     return <div>Hello, Next.js</div>;
+   };
+
    export default Home;
    ```
 2. npm으로 next를 실행하기 위해 pakage.json의 scripts에 아래의 코드를 추가해줍니다.
@@ -116,7 +114,43 @@ Prettier는 개발자 혹은 팀에서 정한 규칙에 따라 정해진 스타�
    .next
    ```
    next-env.d.ts 파일은 Next.js 타입을 Typescript 컴파일러가 선택하도록 합니다. 관련 설명은 [공식 문서](https://nextjs.org/docs/basic-features/typescript)를 참고해주세요.
+
+# ESLint 에러 해결하기
+바로 위의 index.js에서 발생한 ESLint 에러를 해결하는 방법입니다.    
+**아래 ESLint 에러를 해결하는 작업은 `.eslintrc.js`의 rules에서 이뤄집니다.**
+
+## Function component is not a function expression. 에러 해결하기
+rules에 아래 코드를 추가해줍니다. ([참고한 해결 방법](https://stackoverflow.com/a/69931909/8006592))
+```javascript
+rules: {
+  ...,
+  'react/function-component-definition': [
+    2,
+    {
+      namedComponents: 'arrow-function',
+      unnamedComponents: 'arrow-function',
+    },
+  ],
+},
+```
+
+## Unexpected block statement surrounding arrow body; move the returned value immediately after the `=>`. 에러 해결하기
+rules에 아래 코드를 추가해줍니다. ([참고한 해결 방법](https://eslint.org/docs/rules/arrow-body-style))
+```javascript
+rules: {
+  ...,
+  "arrow-body-style": ["error", "always"],
+}
+```
    
+## JSX not allowed in files with extension '.tsx' 에러 해결하기
+rules에 아래 코드를 추가해줍니다. ([참고한 해결 방법](https://stackoverflow.com/questions/43031126/jsx-not-allowed-in-files-with-extension-js-with-eslint-config-airbnb))
+```javascript
+rules: {
+  ...,
+  'react/jsx-filename-extension': [1, { extensions: ['.js', '.jsx', '.tsx'] }],
+```
+
 # 참고
 [타입스크립트 수동 설치 방법](https://github.com/vercel/next.js/tree/canary/examples/with-typescript])   
 [ESLint 설명](https://tech.kakao.com/2019/12/05/make-better-use-of-eslint/)   
