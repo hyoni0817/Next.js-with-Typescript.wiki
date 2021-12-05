@@ -160,5 +160,5 @@ rules: {
 [Prettier](https://www.daleseo.com/js-prettier/)
 [Prettier에서 사용되는 값에 대한 설명](https://hj-blog.github.io/frontend/Prettier/)
 [eslint-config-prettier](https://velog.io/@njh7799/Eslint-Prettier-%EC%84%A4%EC%A0%95-%EB%B0%A9%EB%B2%95)
-[next-env.d.ts에 대한 설명](https://stackoverflow.com/questions/61420392/how-do-i-use-the-next-env-d-ts-file-in-next-js)
-[jsx-filename-extension](https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/jsx-filename-extension.md)
+[next-env.d.ts에 대한 설명](https://stackoverflow.com/questions/61420392/how-do-i-use-the-next-env-d-ts-file-in-next-js)   
+[jsx-filename-extension](https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/jsx-filename-extension.md)   
